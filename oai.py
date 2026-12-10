@@ -189,10 +189,11 @@ class OAIProvider:
     def add_author(self, mods, author):
         #print(author)
         person = author['person'][0]
-        xkonto = self.get_person_identifier_value(person["identifiers"], "xkonto")
+        popid = self.get_person_identifier_value(person["identifiers"], "pop-id")
+        orcid = self.get_person_identifier_value(person["identifiers"], "orcid")
         name = ET.SubElement(mods, "name")
         name.set("type", "personal")
-        if xkonto:
+        if popid:
             name.set("authority", "gu")
         fname = ET.SubElement(name, "namePart")
         fname.set("type", "given")
@@ -213,12 +214,10 @@ class OAIProvider:
         roleTerm.set("type", "code")
         roleTerm.set("authority", "marcrelator")
         roleTerm.text = role_code
-
-        if xkonto:
+        if popid:
             nameIdentifier = ET.SubElement(name, "nameIdentifier")
             nameIdentifier.set("type", "gu")
-            nameIdentifier.text = xkonto
-        orcid = self.get_person_identifier_value(person["identifiers"], "orcid")
+            nameIdentifier.text = popid
         if orcid:
             nameIdentifier = ET.SubElement(name, "nameIdentifier")
             nameIdentifier.set("type", "orcid")
